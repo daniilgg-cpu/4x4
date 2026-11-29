@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Меню — бар 4×4, Геленджик</title>
+<meta name="description" content="Меню бара 4×4 в Геленджике: горячие закуски, креветки, мидии, крылья, горячие блюда, сухие закуски и соусы. Ежедневно с 15:00 до 23:00.">
+<meta property="og:title" content="Меню бара 4×4">
+<meta property="og:description" content="Креветки, мидии, крылья, горячие закуски и сеты. Ждём тебя ежедневно с 15:00 до 23:00.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#12100e;
+    --bg2:#1c1815;
+    --card:#241f1a;
+    --amber:#f2a93b;
+    --amber-dark:#c97f1a;
+    --cream:#f4ead8;
+    --muted:#b5a791;
+    --line:#3a3128;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--bg);
+    color:var(--cream);
+    line-height:1.6;
+  }
+  a{color:var(--amber)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(18,16,14,.94);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:blur(6px);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 20px;max-width:1100px;margin:0 auto;
+  }
+  .logo{
+    font-size:1.5rem;font-weight:bold;color:var(--amber);
+    text-decoration:none;letter-spacing:.05em;
+  }
+  .logo span{color:var(--cream)}
+  .nav-links{display:flex;gap:22px;list-style:none}
+  .nav-links a{
+    color:var(--cream);text-decoration:none;font-size:.95rem;
+    font-family:Verdana,Geneva,sans-serif;
+  }
+  .nav-links a:hover{color:var(--amber)}
+  .nav-links a.active{color:var(--amber)}
+  .nav-cta{
+    background:var(--amber);color:#1a1208!important;
+    padding:8px 16px;border-radius:24px;font-weight:bold;
+  }
+  #menu-toggle{display:none}
+  .menu-btn{display:none}
+  .menu-btn svg{width:28px;height:28px;stroke:var(--cream)}
+
+  .page-head{
+    text-align:center;padding:56px 0 10px;
+  }
+  .page-head h1{
+    font-size:clamp(2rem,5vw,3rem);color:var(--amber);letter-spacing:.03em;
+  }
+  .page-head p{color:var(--muted);margin-top:8px}
+
+  section{padding:38px 0}
+  section h2{
+    font-size:1.5rem;color:var(--amber);
+    text-transform:uppercase;letter-spacing:.12em;
+    font-family:Verdana,Geneva,sans-serif;
+    border-bottom:1px solid var(--line);
+    padding-bottom:10px;margin-bottom:18px;
+  }
+  section h2 small{
+    display:block;color:var(--muted);text-transform:none;
+    letter-spacing:0;font-weight:normal;font-size:.85rem;
+    font-family:Georgia,serif;margin-top:4px;
+  }
+
+  .items{max-width:760px}
+  .item{
+    display:flex;align-items:baseline;gap:10px;padding:9px 0;
+  }
+  .item .name{color:var(--cream)}
+  .item .dots{
+    flex:1;border-bottom:1px dotted #57493a;
+    transform:translateY(-4px);
+  }
+  .item .price{
+    color:var(--amber);white-space:nowrap;
+    font-family:Verdana,Geneva,sans-serif;font-size:.95rem;
+  }
+  .item .unit{color:var(--muted);font-size:.8rem}
+
+  .set{
+    background:var(--card);border:1px solid var(--line);
+    border-left:4px solid var(--amber);
+    border-radius:12px;padding:22px 24px;max-width:760px;
+  }
+  .set h3{color:var(--amber);font-size:1.2rem;margin-bottom:6px}
+  .set .price{
+    color:var(--amber);font-family:Verdana,Geneva,sans-serif;
+    font-size:1.1rem;margin:8px 0 10px;
+  }
+  .set p{color:var(--muted)}
+  .set ul{list-style:none;margin-top:10px;color:var(--cream)}
+  .set li{padding:3px 0}
+
+  .cta-band{
+    background:var(--bg2);border-top:1px solid var(--line);
+    text-align:center;padding:52px 0;
+  }
+  .cta-band p{color:var(--muted);margin-bottom:22px}
+  .btn{
+    display:inline-block;
+    background:var(--amber);color:#1a1208;
+    padding:14px 30px;border-radius:30px;
+    text-decoration:none;font-weight:bold;
+    font-family:Verdana,Geneva,sans-serif;font-size:1rem;
+    transition:background .2s;
+  }
+  .btn:hover{background:var(--amber-dark)}
+  .btn-ghost{
+    background:transparent;color:var(--amber);
+    border:2px solid var(--amber);margin-left:14px;
+  }
+  .btn-ghost:hover{background:rgba(242,169,59,.12)}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:26px 0;text-align:center;
+    color:var(--muted);font-size:.88rem;
+    font-family:Verdana,Geneva,sans-serif;
+  }
+
+  @media (max-width:640px){
+    .nav-links{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      background:var(--bg);border-bottom:1px solid var(--line);
+      flex-direction:column;padding:18px 20px;gap:14px;
+    }
+    #menu-toggle:checked ~ .nav-links{display:flex}
+    .menu-btn{display:block;background:none;border:none;cursor:pointer;padding:6px}
+    .nav-cta{padding:7px 12px;font-size:.85rem}
+    .btn{display:block;text-align:center;margin:20px 0 0}
+    .btn-ghost{margin-left:0}
+    section h2 small{display:none}
+  }
+  @media (min-width:641px){
+    .menu-btn{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">4×4<span>, клуб по интересам</span></a>
+    <input type="checkbox" id="menu-toggle">
+    <ul class="nav-links">
+      <li><a href="index.html#about">О баре</a></li>
+      <li><a href="menu.html" class="active">Меню</a></li>
+      <li><a href="index.html#gallery">Атмосфера</a></li>
+      <li><a href="index.html#reviews">Отзывы</a></li>
+      <li><a href="index.html#visit">Контакты</a></li>
+      <li><a class="nav-cta" href="tel:+79618570386">Позвонить</a></li>
+    </ul>
+    <label class="menu-btn" for="menu-toggle" aria-label="Открыть меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </label>
+  </nav>
+</header>
+
+<main>
+  <div class="page-head wrap">
+    <h1>Меню</h1>
+    <p>Цены указаны в рублях. Ждём тебя ежедневно с 15:00 до 23:00.</p>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Горячие закуски</h2>
+      <div class="items">
+        <div class="item"><span class="name">Картофель фри с соусом</span><span class="dots"></span><span class="price">250 ₽</span></div>
+        <div class="item"><span class="name">Наггетсы с сырным соусом</span><span class="dots"></span><span class="price">230 ₽</span></div>
+        <div class="item"><span class="name">Куриные палочки с белым соусом</span><span class="dots"></span><span class="price">290 ₽</span></div>
+        <div class="item"><span class="name">Кальмар в кляре с соусом</span><span class="dots"></span><span class="price">350 ₽</span></div>
+        <div class="item"><span class="name">Луковые кольца с белым соусом</span><span class="dots"></span><span class="price">200 ₽</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Креветки <small>все порции — 1 шт.</small></h2>
+      <div class="items">
+        <div class="item"><span class="name">Отварные с лимоном</span><span class="dots"></span><span class="price">680 ₽</span></div>
+        <div class="item"><span class="name">Жареные в томатном соусе</span><span class="dots"></span><span class="price">700 ₽</span></div>
+        <div class="item"><span class="name">Жареные в соевом соусе с чесноком</span><span class="dots"></span><span class="price">700 ₽</span></div>
+        <div class="item"><span class="name">Королевские в кляре с кисло-сладким соусом</span><span class="dots"></span><span class="price">550 ₽</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Мидии <small>все порции — 1 шт.</small></h2>
+      <div class="items">
+        <div class="item"><span class="name">Отварные в собственном соку</span><span class="dots"></span><span class="price">500 ₽</span></div>
+        <div class="item"><span class="name">В соевом соусе с чесноком</span><span class="dots"></span><span class="price">750 ₽</span></div>
+        <div class="item"><span class="name">В сырно-сливочном соусе</span><span class="dots"></span><span class="price">750 ₽</span></div>
+        <div class="item"><span class="name">В томатном соусе</span><span class="dots"></span><span class="price">750 ₽</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Крылья</h2>
+      <div class="items">
+        <div class="item"><span class="name">Классические в соусе терияки</span><span class="dots"></span><span class="price">400 ₽</span></div>
+        <div class="item"><span class="name">Классические в соусе BBQ</span><span class="dots"></span><span class="price">400 ₽</span></div>
+        <div class="item"><span class="name">Острые</span><span class="dots"></span><span class="price">400 ₽</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Горячие блюда</h2>
+      <div class="items">
+        <div class="item"><span class="name">Колбаски в ассортименте</span><span class="dots"></span><span class="price">550 ₽</span></div>
+        <div class="item"><span class="name">Рёбра BBQ</span><span class="dots"></span><span class="price">670 ₽</span></div>
+        <div class="item"><span class="name">Пельмени отварные со сметаной</span><span class="dots"></span><span class="price">350 ₽</span></div>
+        <div class="item"><span class="name">Пельмени жареные</span><span class="dots"></span><span class="price">400 ₽</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Горячий сет</h2>
+      <div class="set">
+        <h3>Сет «Собери компанию»</h3>
+        <div class="price">1950 ₽ <span class="unit">/ 1 порция</span></div>
+        <p>Когда за столом много желающих — всё разнообразие сразу:</p>
+        <ul>
+          <li>Крылья классические</li>
+          <li>Гренки</li>
+          <li>Креветочные шарики в кокосовой стружке</li>
+          <li>Наггетсы</li>
+          <li>Луковые кольца</li>
+          <li>Картофель фри</li>
+          <li>Соусы</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Сухие закуски</h2>
+      <div class="items">
+        <div class="item"><span class="name">Мясные снеки</span><span class="dots"></span><span class="price">300 ₽ <span class="unit">/ шт.</span></span></div>
+        <div class="item"><span class="name">Чипсы</span><span class="dots"></span><span class="price">200 ₽ <span class="unit">/ шт.</span></span></div>
+        <div class="item"><span class="name">Ушки свиные</span><span class="dots"></span><span class="price">200 ₽ <span class="unit">/ шт.</span></span></div>
+        <div class="item"><span class="name">Сыр косичка</span><span class="dots"></span><span class="price">250 ₽ <span class="unit">/ шт.</span></span></div>
+        <div class="item"><span class="name">Арахис</span><span class="dots"></span><span class="price">150 ₽ <span class="unit">/ 100 г</span></span></div>
+        <div class="item"><span class="name">Фисташки</span><span class="dots"></span><span class="price">300 ₽ <span class="unit">/ 100 г</span></span></div>
+        <div class="item"><span class="name">Миндаль</span><span class="dots"></span><span class="price">300 ₽ <span class="unit">/ 100 г</span></span></div>
+        <div class="item"><span class="name">Горбуша</span><span class="dots"></span><span class="price">350 ₽ <span class="unit">/ 100 г</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Соусы</h2>
+      <div class="items">
+        <div class="item"><span class="name">Соусы в ассортименте</span><span class="dots"></span><span class="price">50 ₽ <span class="unit">/ 50 г</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap">
+      <p>Захотелось попробовать? Звони — забронируем столик к твоему приходу.</p>
+      <a class="btn" href="tel:+79618570386">Забронировать столик</a>
+      <a class="btn btn-ghost" href="index.html">На главную</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Бар 4×4 · Геленджик, Восточный переулок, 40а · Ежедневно 15:00–23:00
+  </div>
+</footer>
+
+</body>
+</html>
